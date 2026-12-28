@@ -1,19 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mostafa Elsonny | Front-End Developer</title>
-    <meta name="description" content="Mostafa Elsonny — Front-End Developer specialising in React, TypeScript, and full-stack web applications. Open to new opportunities." />
-    <meta property="og:title" content="Mostafa Elsonny | Front-End Developer" />
-    <meta property="og:description" content="React & TypeScript developer. Open to Front-End opportunities." />
+    <meta name="theme-color" content="#09181D" />
+    <title>Mostafa Elsonny — Front-End Engineer | React &amp; TypeScript</title>
+    <meta
+      name="description"
+      content="Mostafa Elsonny — Front-End Engineer specializing in React 19, TypeScript, and full-stack web architecture. Building fast, tactile production web applications."
+    />
+    <meta property="og:title" content="Mostafa Elsonny — Front-End Engineer" />
+    <meta
+      property="og:description"
+      content="React 19 & TypeScript engineer crafting production-grade full-stack applications, CRS platforms, and tactile web interfaces."
+    />
     <meta property="og:type" content="website" />
-    <!-- Fonts: Poppins + Inter + IBM Plex Mono — exact Figma typography -->
+
+    <!-- Synchronous pre-hydration theme bootstrap (prevents FOUC) -->
+    <script>
+      (function () {
+        try {
+          var key = 'portfolio-theme';
+          var stored = window.localStorage.getItem(key);
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle('dark', theme === 'dark');
+          root.style.colorScheme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'light' ? '#F4F0E8' : '#09181D');
+          }
+        } catch (_e) {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Typography: Inter (Display, UI & Body) + JetBrains Mono (Telemetry & Indices) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>

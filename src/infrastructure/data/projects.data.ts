@@ -273,7 +273,7 @@ export const PROJECTS_DATA: readonly Project[] = [
       { label: 'Payments', value: 'Gated Stripe' },
     ],
     liveUrl: 'https://mediscout-frontend.vercel.app/',
-    repoUrl: 'https://github.com/mostafaelsonny/pharam-code',
+    repoUrl: 'https://github.com/mostafaelsonny/pharmacode',
     image: pharmaCodeImg,
     imageAlt: 'PharmaCode AI-Powered Smart Pharmacy Platform prescription upload and pharmacist verification workflow',
   },

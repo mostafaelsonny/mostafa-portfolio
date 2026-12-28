@@ -1,10 +1,22 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.tsx';
+import { BrowserRouter } from 'react-router-dom';
+import { PortfolioProvider } from '@/application';
+import '@/presentation/styles/globals.css';
+import App from './App';
 
-createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+
+if (!rootElement) {
+  throw new Error('Root mount element "#root" was not found in the document.');
+}
+
+createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <PortfolioProvider>
+        <App />
+      </PortfolioProvider>
+    </BrowserRouter>
   </StrictMode>,
 );

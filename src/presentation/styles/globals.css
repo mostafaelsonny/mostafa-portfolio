@@ -1,0 +1,263 @@
+@import './tokens.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-canvas: var(--bg-canvas);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--bg-subtle);
+  --color-glass: var(--bg-glass);
+
+  --color-hairline: var(--border-hairline);
+  --color-specular: var(--border-specular);
+  --color-accent-sheen: var(--border-accent-sheen);
+
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-faint: var(--text-tertiary);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-online: var(--status-online);
+}
+
+/* ==========================================================================
+   Base Document & Scroll Guardrails
+   - NO `scroll-behavior: smooth` on html (Lenis owns inertia scrolling)
+   - `overflow-x: clip` (never `hidden`, preserving `position: sticky`)
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Crisp keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Tabular mono telemetry helper */
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Display Helper */
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+/* ==========================================================================
+   Zero-FPS-Cost Fixed Atmospheric Depth Mesh
+   ========================================================================== */
+
+.atmosphere-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  background-image: var(--bg-atmosphere);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Hairline, Frosted Aegean Glass & Top-Edge Specular Sheen Surface Craft
+   ========================================================================== */
+
+.surface-card {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-elevated);
+  transition:
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] .surface-card,
+.dark .surface-card {
+  background-image: linear-gradient(
+    180deg,
+    rgba(25, 62, 74, 0.34) 0%,
+    rgba(16, 36, 43, 0.96) 36%
+  );
+}
+
+.surface-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border-specular) 26%,
+    var(--border-accent-sheen) 50%,
+    var(--border-specular) 74%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+.surface-card:hover {
+  border-color: var(--border-accent-sheen);
+}
+
+.surface-glass {
+  background-color: var(--bg-glass);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Pointer-tracked radial spotlight (driven via ref CSS vars --mx/--my) */
+.spotlight-surface {
+  --mx: 50%;
+  --my: 50%;
+  --spotlight-opacity: 0;
+}
+
+.spotlight-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--spotlight-opacity);
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(var(--spotlight-rgb), 0.12),
+    transparent 65%
+  );
+}
+
+/* ==========================================================================
+   GPU-Composited Marquee Track (Paused on Hover & Reduced Motion)
+   ========================================================================== */
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   View Transitions API — Circular Theme Wipe Reveal
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ==========================================================================
+   Lenis Core Rules
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ==========================================================================
+   Reduced Motion Guardrails
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

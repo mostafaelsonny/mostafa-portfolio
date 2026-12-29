@@ -189,7 +189,7 @@ export const PROFILE_DATA: Profile = {
     {
       platform: 'linkedin',
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/mostafa-elsonny-4115ba404',
+      href: 'https://www.linkedin.com/in/mostafa-elsonny',
       handle: 'mostafa-elsonny',
     },
     {

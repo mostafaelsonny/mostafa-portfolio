@@ -105,7 +105,7 @@ npm run preview
 Front-End Engineer · React & TypeScript — Giza / Cairo, Egypt
 
 - **Portfolio:** [mostafa-elsonny-portfolio.vercel.app](https://mostafa-elsonny-portfolio.vercel.app)
-- **LinkedIn:** [linkedin.com/in/mostafa-elsonny-4115ba404](https://www.linkedin.com/in/mostafa-elsonny-4115ba404)
+- **LinkedIn:** [linkedin.com/in/mostafa-elsonny](https://www.linkedin.com/in/mostafa-elsonny)
 - **GitHub:** [@mostafaelsonny](https://github.com/mostafaelsonny)
 - **Email:** [elsonnymostafa231@gmail.com](mailto:elsonnymostafa231@gmail.com)
 
